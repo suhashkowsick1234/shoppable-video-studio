@@ -1,61 +1,19 @@
-# Shoppable Video – AI-Powered In-Video Commerce Demo
+# Shoppable Video Studio
 
-A sample web application that turns any streaming video into an interactive, “shop-the-look” experience.
-Built on **TwelveLabs’ Analyze API**, the app detects products that appear in specific frames, generates contextual descriptions, and lets viewers check-out without pausing playback – mirroring TikTok Shop’s contextual commerce flow but optimized for long-form streaming content.
+A Next.js demo that uses Twelve Labs to identify items in video and display time-based product markers during playback.
 
-![App screenshot](public/screenshot.png)
+**Original project and implementation:** [mrnkim/ShoppableVideo](https://github.com/mrnkim/ShoppableVideo) by **mrnkim** and the upstream contributors. This standalone adaptation changes the repository name and README. The original code and commit history are retained.
 
-## ✨ Key Capabilities
+![Original demo screenshot](public/screenshot.png)
 
-- **Product Detection** – AI-powered analysis identifies products in video frames
-- **Contextual Product Information** – Automatically generates descriptions and product details based on visual content
-- **Dynamic Product Markers** – Visual indicators appear only when products are detected on screen
-- **Amazon Integration** – Direct links to Amazon search results for detected products
+## Run locally
 
-## 🛠️ How It Works
+1. Run `npm install` in the project folder.
+2. Copy `.env.example` to `.env.local`. Set `TWELVELABS_API_KEY` and `NEXT_PUBLIC_DEFAULT_INDEX_ID` for your own Twelve Labs project. Keep the API key out of Git.
+3. Run `npm run dev` and open `http://localhost:3000`.
 
-![App screenshot](public/how.png)
+## What it demonstrates
 
-1. **Fetch Video** – Get the most recent video from the default Twelve Labs index.
-2. **Check Metadata** – If product metadata exists, display it. If not, proceed to analysis.
-3. **Analyze & Save** – Analyze the video with Twelve Labs to generate product info, then save it to the video.
-4. **Display Products** – Show the product details to the user in the UI.
+The demo loads a video from a Twelve Labs index, reads or generates product metadata, and shows links for on-screen items. The product links open Amazon search results; this repository does not process purchases.
 
-## ⚙️ Built with
-
-- **Twelve Labs API** – For analyzing video and saving analyzed data to each video
-- **Next.js 14 / React 18**
-- **TypeScript**
-- **Tailwind CSS 3 + MUI**
-- **React-Player**
-
-## 🚀 Quick Start
-
-### 1. Clone & install
-
-```bash
-git clone git@github.com:mrnkim/ShoppableVideo.git
-npm install
-```
-
-### 2. Configure environment
-
-Customize `.env.example` as follows:
-
-```bash
-TWELVELABS_API_KEY=<YOUR_API_KEY>
-NEXT_PUBLIC_DEFAULT_INDEX_ID=<YOUR_DEFAULT_INDEX_ID>
-
-# Optional: defaults to api version 1.3
-TWELVELABS_API_BASE_URL=https://api.twelvelabs.io/v1.3
-```
-
-### 3. Run dev server
-
-```bash
-npm run dev
-```
-
-### 4. Open in Browser
-
-Open http://localhost:3000
+See the [upstream guide](https://github.com/mrnkim/ShoppableVideo#readme) for the original architecture and setup notes.
